@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "name": "deploy_defaults",
+      "ok": true,
+      "detail": "stats={'admin': '0x1f95Ddd667A9267F7C5Aad7dBE426Ab18a14B01E', 'check_count': 0, 'immutable': 0, 'total_disputes': 0, 'total_entries': 0, 'ttl_checks': 1000, 'upgradeable': 0, 'upgradeable_eoa_admin': 0}",
+      "seconds": null
+    },
+    {
+      "name": "live_usds_upgradeable",
+      "ok": true,
+      "detail": "verdict=upgradeable impl=0x1923dfee706a8e78157416c29cbccfde7cdf4102 admin=0x0000000000000000000000000000000000000000 beacon=0x0000000000000000000000000000000000000000 admin_is_eoa=",
+      "seconds": 2.2
+    },
+    {
+      "name": "live_weth_immutable",
+      "ok": true,
+      "detail": "verdict=immutable impl=0x0000000000000000000000000000000000000000 admin=0x0000000000000000000000000000000000000000 beacon=0x0000000000000000000000000000000000000000 admin_is_eoa=",
+      "seconds": 1.0
+    },
+    {
+      "name": "live_beacon_upgradeable",
+      "ok": true,
+      "detail": "verdict=upgradeable impl=0x0000000000000000000000000000000000000000 admin=0x0000000000000000000000000000000000000000 beacon=0x0000000fa2f1205260e20aa54866bd017db59f7c admin_is_eoa=",
+      "seconds": 1.0
+    },
+    {
+      "name": "live_busdc_eoa_admin",
+      "ok": true,
+      "detail": "verdict=upgradeable_eoa_admin impl=0xba5fe23f8a3a24bed3236f05f2fcf35fd0bf0b5c admin=0xd2f93484f2d319194cba95c5171b18c1d8cfd6c4 beacon=0x0000000000000000000000000000000000000000 admin_is_eoa=1",
+      "seconds": 2.2
+    },
+    {
+      "name": "live_wbnb_immutable",
+      "ok": true,
+      "detail": "verdict=immutable impl=0x0000000000000000000000000000000000000000 admin=0x0000000000000000000000000000000000000000 beacon=0x0000000000000000000000000000000000000000 admin_is_eoa=",
+      "seconds": 0.9
+    },
+    {
+      "name": "live_dead_unchecked",
+      "ok": true,
+      "detail": "verdict=unchecked impl=None admin=None beacon=None admin_is_eoa=None",
+      "seconds": 0.2
+    }
+  ],
+  "contract_address": "0xd677d641881b2b1cf148b8a7fc23f29cfced380f",
+  "stats": {
+    "admin": "0x1f95Ddd667A9267F7C5Aad7dBE426Ab18a14B01E",
+    "check_count": 5,
+    "immutable": 2,
+    "total_disputes": 0,
+    "total_entries": 5,
+    "ttl_checks": 1000,
+    "upgradeable": 2,
+    "upgradeable_eoa_admin": 1
+  }
+}
