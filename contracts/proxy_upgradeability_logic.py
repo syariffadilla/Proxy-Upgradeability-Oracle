@@ -69,8 +69,9 @@ VERDICT_UNCHECKED = "unchecked"
 ZERO_ADDRESS = "0x" + "0" * 40
 
 # Signal fields the validator must agree on exactly. Everything else
-# in the signals dict is observation only. All compared values are
-# strings.
+# in the signals dict is observation only. ``parse_ok`` is bound here
+# so a leader cannot flip parse_ok to False while keeping all slot/admin
+# fields identical and turning an upgradeable result into unchecked.
 COMPARED_SIGNAL_KEYS = (
     "chain_id",
     "contract_address",
@@ -79,6 +80,7 @@ COMPARED_SIGNAL_KEYS = (
     "beacon",
     "admin_is_eoa",
     "status_code",
+    "parse_ok",
 )
 
 BODY_SAMPLE_LEN = 200

@@ -91,8 +91,9 @@ VERDICT_UNCHECKED = "unchecked"
 ZERO_ADDRESS = "0x" + "0" * 40
 
 # Signal fields the validator must agree on exactly. Everything else
-# in the signals dict is observation only. All compared values are
-# strings.
+# in the signals dict is observation only. ``parse_ok`` is bound here
+# so a leader cannot flip parse_ok to False while keeping all slot/admin
+# fields identical and turning an upgradeable result into unchecked.
 COMPARED_SIGNAL_KEYS = (
     "chain_id",
     "contract_address",
@@ -101,6 +102,7 @@ COMPARED_SIGNAL_KEYS = (
     "beacon",
     "admin_is_eoa",
     "status_code",
+    "parse_ok",
 )
 
 BODY_SAMPLE_LEN = 200
@@ -692,11 +694,19 @@ class ProxyUpgradeabilityOracle(gl.Contract):
             # writing anything. See SafeLink's CONSENSUS.md.
             if not isinstance(leaders_res, gl.vm.Return):
                 return False
-            mine = leader_fn()
             leader = leaders_res.calldata
+            if not isinstance(leader, dict):
+                return False
+            if leader.get("parse_ok") is not True:
+                return False
+            mine = leader_fn()
+            if mine.get("parse_ok") is not True:
+                return False
             for key in COMPARED_SIGNAL_KEYS:
                 if mine.get(key) != leader.get(key):
                     return False
+            if verdict_from_signals(mine) != verdict_from_signals(leader):
+                return False
             return True
 
         signals = gl.vm.run_nondet_unsafe(leader_fn, validator_fn)
